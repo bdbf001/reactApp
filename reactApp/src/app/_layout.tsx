@@ -1,6 +1,9 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+
+import { Tabs } from 'expo-router';
+
 import 'react-native-reanimated';
 import { AuthContextProvider } from '../context/authContext.js';
 import { useAuth } from '../hooks/use-auth';
@@ -15,12 +18,12 @@ export const unstable_settings = {
 const MainLayout = () => {
   const { isAuthenticated } = useAuth();
   const colorScheme = useColorScheme();
-  const segements = useSegments();
+  const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
     if (typeof isAuthenticated == "undefined" || isAuthenticated == undefined) return;
-    const inApp = segements[0] == '(tabs)';
+    const inApp = segments[0] == '(tabs)';
     router.replace('/(tabs)');
   },[isAuthenticated])
 
@@ -35,6 +38,44 @@ const MainLayout = () => {
       <StatusBar style="auto" />
     </ThemeProvider>
   )
+
+  /*return (
+    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <Tabs screenOptions={{ headerShown: false }}>
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: 'Home',
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="signIn"
+          options={{
+            title: 'Sign In',
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="signUp"
+          options={{
+            title: 'Sign Up',
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="modal"
+          options={{
+            title: 'Modal',
+            // Hides 'modal' from appearing as a button on the bottom tab bar
+            href: null, 
+          }}
+        />
+      </Tabs>
+      <StatusBar style="auto" />
+    </ThemeProvider>
+  );*/
+
 }
 
 export default function RootLayout() {
